@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Review Defense Kit</title>
+<meta name="description" content="Prepare a Google review removal case on your own device. Nothing is uploaded.">
+<meta name="theme-color" content="#1f4fd1">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Review Defense">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar no-print"><div class="in">
+  <a class="brand" href="index.html"><img src="icon-192.png" alt=""><span>Review Defense Kit</span><span class="ver">v1.0</span></a>
+  <nav><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
+</div></header>
+
+<main class="wrap">
+<div class="hero">
+  <h1>Build a Google review removal case</h1>
+  <p>Check a review against Google's policies, prepare your report and appeal text, and keep your evidence in one place.</p>
+</div>
+<div class="notice"><b>Private and offline.</b> Everything you enter, including screenshots, stays on this device. Nothing is uploaded to any server. This tool does not send anything to Google. Google decides every case, so removal is never guaranteed. Not legal advice.</div>
+
+<div class="tabs no-print" role="tablist">
+  <button role="tab" id="tab-single" aria-selected="true" aria-controls="mode-single">1. Single Review Removal</button>
+  <button role="tab" id="tab-ext" aria-selected="false" aria-controls="mode-ext">2. Extortion / Attack Wave</button>
+  <button role="tab" id="tab-biz" aria-selected="false" aria-controls="mode-biz">3. My Businesses</button>
+</div>
+
+<!-- ================= MODE 1 ================= -->
+<section id="mode-single" role="tabpanel">
+<div class="grid">
+  <form class="card no-print" id="sForm">
+    <h2>Review details</h2>
+    <label for="s_bizPick">Pick a saved business <span class="opt">(optional)</span></label>
+    <select id="s_bizPick"><option value="">- Type the business below -</option></select>
+    <label for="s_business">Business name</label>
+    <input type="text" id="s_business" placeholder="e.g. Sample Cafe">
+    <label for="s_address">Business address <span class="opt">(optional, helps show which location this page is for)</span></label>
+    <input type="text" id="s_address" placeholder="e.g. 1 Example St, Springfield">
+    <label for="s_mapsUrl">Google Business Profile / Maps link <span class="opt">(optional)</span></label>
+    <input type="url" id="s_mapsUrl" placeholder="https://...">
+    <div class="row">
+      <div><label for="s_reviewer">Reviewer name</label><input type="text" id="s_reviewer"></div>
+      <div><label for="s_date">Review date</label><input type="text" id="s_date" placeholder="e.g. 2026-12-18 or 1 week ago"></div>
+    </div>
+    <div class="row">
+      <div><label for="s_stars">Star rating</label>
+        <select id="s_stars"><option value="1">1 star</option><option value="2">2 stars</option><option value="3">3 stars</option><option value="4">4 stars</option><option value="5">5 stars</option></select></div>
+      <div><label for="s_reviewLink">Direct link to the review <span class="opt">(optional)</span></label><input type="url" id="s_reviewLink"></div>
+    </div>
+    <label for="s_text">Review text</label>
+    <textarea id="s_text" placeholder="Paste the review exactly as written"></textarea>
+
+    <fieldset><legend>What do you know? (tick all that apply)</legend>
+      <label class="check"><input type="checkbox" id="s_noRecord"> No matching customer, order, or POS record</label>
+      <label class="check"><input type="checkbox" id="s_suspiciousProfile"> Reviewer has only 1 review or a suspicious profile</label>
+      <label class="check"><input type="checkbox" id="s_wrongPlace"> Mentions the wrong business, product, or location</label>
+      <label class="check"><input type="checkbox" id="s_conflict"> Reviewer is a competitor or a former employee</label>
+      <label class="check"><input type="checkbox" id="s_abuse"> Contains profanity, harassment, or threats</label>
+      <label class="check"><input type="checkbox" id="s_personalInfo"> Exposes personal information</label>
+      <label class="check"><input type="checkbox" id="s_extortion"> Someone offered to remove it for money or freebies</label>
+    </fieldset>
+    <p class="muted">Tip: if the reviewer says the review is for another location, the tool detects it from the text automatically.</p>
+    <label for="s_facts">Other facts for Google <span class="opt">(optional, only true facts)</span></label>
+    <textarea id="s_facts" style="min-height:64px" placeholder="e.g. We searched POS orders for that week and found no order from this name."></textarea>
+    <label for="s_files">Screenshots <span class="opt">(stay on this device; SHA-256 is calculated here)</span></label>
+    <input type="file" id="s_files" multiple>
+
+    <div class="btns">
+      <button class="btn" id="s_run" type="button">Analyze review</button>
+      <button class="btn sec" id="s_sample" type="button">Load sample (fake example data)</button>
+      <button class="btn sec" id="s_clear" type="button">Clear</button>
+    </div>
+  </form>
+
+  <div class="card" id="sOut">
+    <h2 class="print-title">Review Defense Kit - Single Review Case</h2>
+    <h2 class="no-print">Result</h2>
+    <div id="s_empty" class="empty">Fill in the review and click <b>Analyze review</b>, or click <b>Load sample</b> to see how it works.</div>
+    <div id="s_result" hidden>
+      <div class="result-head"><span class="pill" id="s_strength"></span> <b id="s_policy"></b></div>
+      <ul id="s_why"></ul>
+      <p id="s_note" class="muted"></p>
+
+      <div class="block"><div class="hd"><span class="t">1. How to report it to Google</span></div><ol id="s_steps"></ol></div>
+      <div class="block"><div class="hd"><span class="t">2. Removal statement <span class="muted" id="s_stmtCount"></span></span><button class="btn small sec no-print" data-copy="s_stmt">Copy</button></div><pre id="s_stmt"></pre></div>
+      <div class="block"><div class="hd"><span class="t">Appeal statement, if the first report is rejected <span class="muted" id="s_appealCount"></span></span><button class="btn small sec no-print" data-copy="s_appeal">Copy</button></div><pre id="s_appeal"></pre></div>
+      <div class="block"><div class="hd"><span class="t">3. Evidence checklist</span><button class="btn small sec no-print" data-copy="s_checkText">Copy</button></div><ul id="s_check"></ul><pre id="s_hashes" class="muted"></pre><pre id="s_checkText" hidden></pre></div>
+      <div class="block"><div class="hd"><span class="t">4. Calm public owner reply</span><button class="btn small sec no-print" data-copy="s_reply">Copy</button></div><pre id="s_reply"></pre></div>
+
+      <h3>Official Google pages</h3>
+      <ul class="links">
+        <li><a href="https://support.google.com/business/workflow/9945796?hl=en" target="_blank" rel="noopener">Reviews Management Tool</a></li>
+        <li><a href="https://support.google.com/business/answer/4596773?hl=en" target="_blank" rel="noopener">Report inappropriate reviews (Google help)</a></li>
+        <li><a href="https://support.google.com/contributionpolicy/answer/7400114?hl=en" target="_blank" rel="noopener">Prohibited &amp; restricted content (policy list)</a></li>
+        <li><a href="https://support.google.com/business/answer/3474050?hl=en#share_review" target="_blank" rel="noopener">How to share a link to a review</a></li>
+      </ul>
+
+      <div class="btns no-print">
+        <label for="s_status" style="margin:0">Status</label>
+        <select id="s_status" style="width:auto"><option>Draft</option><option>Flagged</option><option>Appealed</option><option>Removed</option><option>Kept</option></select>
+        <button class="btn" id="s_saveCase" type="button">Save case</button>
+        <button class="btn sec" id="s_export" type="button">Export .txt</button>
+        <button class="btn sec" id="s_ics" type="button">Add 3-day check reminder (.ics)</button>
+        <button class="btn sec" id="s_copyAll" type="button" data-copy="s_full">Copy full case</button>
+        <button class="btn sec" id="s_print" type="button">Print</button>
+      </div>
+      <pre id="s_full" hidden></pre>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ================= MODE 2 ================= -->
+<section id="mode-ext" role="tabpanel" hidden>
+<div class="notice"><b>Do not pay. Do not reply to the sender.</b> Save screenshots of every message first. Google says paying "doesn’t guarantee the removal of reviews".</div>
+<div class="grid">
+  <form class="card no-print" id="eForm">
+    <h2>Incident details</h2>
+    <label for="e_bizPick">Pick a saved business <span class="opt">(optional)</span></label>
+    <select id="e_bizPick"><option value="">- Type the business below -</option></select>
+    <label for="business">Business name</label>
+    <input type="text" id="business">
+    <label for="address">Business address <span class="opt">(optional)</span></label>
+    <input type="text" id="address">
+    <label for="mapsUrl">Google Maps link of your business</label>
+    <input type="url" id="mapsUrl">
+    <label for="raw">Reviews, one per line: YYYY-MM-DD | stars | reviewer | text | link</label>
+    <textarea id="raw" style="min-height:130px"></textarea>
+    <label for="message">Message you received</label>
+    <textarea id="message"></textarea>
+    <label for="firstContact">Date of first demand</label>
+    <input type="date" id="firstContact">
+    <label for="files">Screenshots <span class="opt">(stay on this device)</span></label>
+    <input type="file" id="files" multiple>
+    <div class="btns">
+      <button class="btn" id="run" type="button">Build evidence file</button>
+      <button class="btn sec" id="demo" type="button">Load sample (fake example data)</button>
+      <button class="btn sec" id="e_clear" type="button">Clear</button>
+    </div>
+  </form>
+
+  <div class="card">
+    <h2 class="print-title">Review Defense Kit - Extortion Incident File</h2>
+    <h2 class="no-print">Result</h2>
+    <div id="e_empty" class="empty">Fill in the details and click <b>Build evidence file</b>, or click <b>Load sample</b>.</div>
+    <div id="e_result" hidden>
+      <div class="result-head"><span class="pill" id="level"></span></div>
+      <p id="notes" class="muted"></p>
+      <div class="block"><div class="hd"><span class="t">Message signals found</span></div><ul id="e_sig"></ul></div>
+      <div class="block"><div class="hd"><span class="t">Text for the Google form review box <span class="muted" id="e_boxCount"></span></span><button class="btn small sec no-print" data-copy="e_box">Copy</button></div><pre id="e_box"></pre></div>
+      <div class="block"><div class="hd"><span class="t">Missing evidence</span></div><ul id="e_missing"></ul></div>
+      <div class="block"><div class="hd"><span class="t">Full evidence file</span><button class="btn small sec no-print" data-copy="out">Copy</button></div><pre id="out"></pre></div>
+      <h3>Official Google pages</h3>
+      <ul class="links">
+        <li><a href="https://support.google.com/business/contact/merchant_extortion?hl=en" target="_blank" rel="noopener">Google merchant extortion report form</a> (you fill it in and submit it yourself)</li>
+        <li><a href="https://support.google.com/business/answer/16404809?hl=en" target="_blank" rel="noopener">Report negative review extortion scams (Google help)</a></li>
+      </ul>
+      <div class="btns no-print">
+        <label for="e_status" style="margin:0">Status</label>
+        <select id="e_status" style="width:auto"><option>Draft</option><option>Flagged</option><option>Appealed</option><option>Removed</option><option>Kept</option></select>
+        <button class="btn" id="e_saveCase" type="button">Save case</button>
+        <button class="btn sec" id="save" type="button">Download .txt</button>
+        <button class="btn sec" id="e_ics" type="button">Add 3-day check reminder (.ics)</button>
+        <button class="btn sec" id="e_print" type="button">Print</button>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ================= MY BUSINESSES ================= -->
+<section id="mode-biz" role="tabpanel" hidden>
+<div class="grid">
+  <form class="card" id="bForm">
+    <h2>Add a business location</h2>
+    <p class="muted">Save each location once. Then pick it from the dropdown when you start a case. Saved only in this browser.</p>
+    <input type="hidden" id="b_id">
+    <label for="b_name">Business name</label>
+    <input type="text" id="b_name" placeholder="e.g. Sample Cafe">
+    <label for="b_address">Address <span class="opt">(optional)</span></label>
+    <input type="text" id="b_address" placeholder="e.g. 1 Example St, Springfield">
+    <label for="b_url">Google Maps / Business Profile link <span class="opt">(optional)</span></label>
+    <input type="url" id="b_url" placeholder="https://...">
+    <div class="btns">
+      <button class="btn" id="b_save" type="button">Save business</button>
+      <button class="btn sec" id="b_cancel" type="button" hidden>Cancel edit</button>
+      <button class="btn sec" id="b_sample" type="button">Add sample businesses (fake example data)</button>
+    </div>
+    <p class="biz-msg" id="b_msg" role="status"></p>
+  </form>
+  <div class="card">
+    <h2>Saved businesses</h2>
+    <div id="bizTable"></div>
+  </div>
+</div>
+</section>
+
+<!-- ================= TRACKER ================= -->
+<section class="card no-print" id="tracker" style="margin-top:18px">
+  <h2>Saved cases <span class="muted">(stored only in this browser)</span></h2>
+  <div id="caseList"></div>
+</section>
+</main>
+<footer class="site no-print"><span>Review Defense Kit v1.0</span><a href="privacy.html">Privacy</a><a href="support.html">Support</a><span>Not affiliated with Google.</span></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
